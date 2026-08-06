@@ -27,7 +27,7 @@ export default function RootLayout({
       className={`${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="px-6 py-4 md:px-12 md:py-6 h-full ">  
+      <body className="px-6! py-4! md:px-12! md:py-6! h-full! ">  
           <ThemeProvider>
             <Provider>{children}</Provider>
           </ThemeProvider>

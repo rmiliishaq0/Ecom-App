@@ -23,7 +23,7 @@ export default function Faqs(){
                     <Accordion
                         type="single"
                         collapsible
-                        className="rounded-lg border bg-background "
+                        className="rounded-3xl bg-background border shadow-sm ring-1 ring-foreground/5"
                         defaultValue=""
                         >
                         {AccordionData.map((item) => (

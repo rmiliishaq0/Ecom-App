@@ -18,13 +18,12 @@ export default function CallToActionCard() {
                 </AnimateTitle>
                 <CardContent className="p-4 md:p-6 flex  gap-2 justify-center items-center">
                         <StaggerItem>
-                            <CustomButton isActive className="!w-fit">
-                            Get Started
-                            <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                        </CustomButton>
+                            <CustomButton  rightIcon={<ArrowRight className="size-4" />}>
+                                Get Started
+                            </CustomButton>
                         </StaggerItem>
                         <StaggerItem>
-                            <CustomButton isActive={false} className="!w-fit">
+                            <CustomButton variant="outline">
                                 Explore Tools
                             </CustomButton>
                         </StaggerItem>

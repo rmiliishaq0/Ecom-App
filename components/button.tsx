@@ -1,18 +1,73 @@
-import {useIsMobile} from "@/hooks/useIsMobile"
 import { cn } from "@/lib/utils"
+import { Loader2 } from "lucide-react"
+import { ButtonHTMLAttributes, ReactNode } from "react"
+import { Spinner } from "./ui/spinner"
 
-export default function CustomButton({isActive,children,className}:{isActive:boolean,children:React.ReactNode,className?:string}){
-    return(
-        <button
-                    className={cn(
-                      className,
-                      'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 py-2 w-full group cursor-pointer',
-                    isActive
-                        ? 'bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-md hover:shadow-primary/20'
-                        : 'border border-input bg-background hover:border-primary/30 hover:bg-primary/5 hover:text-primary',
-                    )}
-                  >
-                    {children}
-                  </button>
-    )
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  children: ReactNode
+  variant?: "primary" | "secondary" | "outline"
+  size?: "sm" | "md" | "lg" 
+  fullWidth?: boolean
+  loading?: boolean
+  leftIcon?: ReactNode
+  rightIcon?: ReactNode
+}
+
+const sizes = {
+  sm: "h-8 px-3 text-sm",
+  md: "h-9 px-4 text-sm",
+  lg: "h-10 px-5 text-sm",
+}
+
+const variants = {
+  primary:
+    "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm hover:shadow-lg hover:shadow-primary/20",
+
+  secondary:
+    "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+
+  outline:
+    "border border-border bg-background hover:bg-primary/5 hover:border-primary/40 hover:text-primary border shadow-sm ring-1 ring-foreground/5",
+}
+
+export default function CustomButton({
+  children,
+  variant = "primary",
+  size = "lg",
+  fullWidth = false,
+  loading = false,
+  disabled,
+  leftIcon,
+  rightIcon,
+  className,
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      disabled={disabled || loading}
+      className={cn(
+        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 whitespace-nowrap ",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
+        "disabled:pointer-events-none disabled:opacity-50",
+        "active:scale-[0.98]",
+        sizes[size],
+        variants[variant],
+        fullWidth && "w-full",
+        className
+      )}
+      {...props}
+    >
+      {loading ? (
+        <>
+          <Spinner/>
+        </>
+      ) : (
+        <>
+          {leftIcon}
+          {children}
+          {rightIcon}
+        </>
+      )}
+    </button>
+  )
 }

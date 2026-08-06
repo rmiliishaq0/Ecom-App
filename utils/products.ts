@@ -4,14 +4,17 @@ export type Product = {
   type: string;
   category: string;
   description: string;
-  price: string;
-  //originalPrice: string;
+  price: number;
+  originalPrice: number;
   href: string;
   image: string;
   imageAlt: string;
   //badge: string;
   accent: string;
   isFree?: boolean;
+  tags?: string[];
+  about:string[];
+  relatedProduct?:Product[]
 };
 
 export const products: Product[] = [
@@ -22,25 +25,68 @@ export const products: Product[] = [
     category: "AI Tools",
     description:
       "Access advanced AI workflows, faster responses, file analysis, and daily productivity support.",
-    price: "$13.99",
-    href: "/ai-tools/chatgpt-plus",
-    image: "/products/chatgpt-plus.png",
+    price: 13.99,
+    href: "/products/chatgpt-plus",
+    image: "/products/chatGpt.webp",
     imageAlt: "ChatGPT Plus AI assistant product preview",
     accent: "bg-emerald-500",
-    isFree:true
-  },
-  {
+    isFree:true,
+    originalPrice: 20.00,
+    tags: ["AI", "Productivity"],
+    about:[
+      `ChatGPT Plus gives you access to OpenAI's premium AI experience,helping you write content, generate code, summarize documents,brainstorm ideas, analyze files, and complete everyday work faster.`
+      ,`Purchasing through iTolz
+          provides a more affordable way to enjoy premium tools while keeping
+          access simple and convenient. Whether you're a student, freelancer,
+          creator, or business owner, ChatGPT Plus can improve productivity
+          across many daily tasks.`
+    ],
+    relatedProduct:[{
+       title: "ChatGPT Plus",
+    slug: "chatgpt-plus",
+    type: "ai-tools",
+    category: "AI Tools",
+    description:
+      "Access advanced AI workflows, faster responses, file analysis, and daily productivity support.",
+    price: 13.99,
+    href: "/products/chatgpt-plus",
+    image: "/products/chatGpt.webp",
+    imageAlt: "ChatGPT Plus AI assistant product preview",
+    accent: "bg-emerald-500",
+    isFree:true,
+    originalPrice: 20.00,
+    tags: ["AI", "Productivity"],
+    about:[
+      `ChatGPT Plus gives you access to OpenAI's premium AI experience,helping you write content, generate code, summarize documents,brainstorm ideas, analyze files, and complete everyday work faster.`
+      ,`Purchasing through iTolz
+          provides a more affordable way to enjoy premium tools while keeping
+          access simple and convenient. Whether you're a student, freelancer,
+          creator, or business owner, ChatGPT Plus can improve productivity
+          across many daily tasks.`
+    ],
+    },
+    {
     title: "Midjourney Pro",
     slug: "midjourney-pro",
     type: "ai-tools",
     category: "AI Tools",
     description:
       "Generate polished concepts, visuals, and campaign-ready creative assets with premium image tools.",
-    price: "Free",
+    price: 1,
     href: "/ai-tools/midjourney-pro",
     image: "/products/midjourney-pro.png",
     imageAlt: "Midjourney Pro image generation product preview",
     accent: "bg-zinc-600",
+    originalPrice: 20.00,
+    tags: ["AI", "Productivity"],
+    about:[
+      `ChatGPT Plus gives you access to OpenAI's premium AI experience,helping you write content, generate code, summarize documents,brainstorm ideas, analyze files, and complete everyday work faster.`
+      ,`Purchasing through iTolz
+          provides a more affordable way to enjoy premium tools while keeping
+          access simple and convenient. Whether you're a student, freelancer,
+          creator, or business owner, ChatGPT Plus can improve productivity
+          across many daily tasks.`
+    ]
   },
   {
     title: "Canva Pro",
@@ -49,11 +95,14 @@ export const products: Product[] = [
     category: "Design",
     description:
       "Use premium templates, brand kits, magic tools, background removal, and flexible export options.",
-    price: "Free",
+    price: 3,
     href: "/design/canva-pro",
     image: "/products/canva-pro.png",
     imageAlt: "Canva Pro design product preview",
     accent: "bg-cyan-500",
+    originalPrice: 20.00,
+    tags: ["AI", "Productivity"],
+    about:[]
   },
   {
     title: "Netflix Premium",
@@ -62,11 +111,14 @@ export const products: Product[] = [
     category: "Streaming",
     description:
       "Premium entertainment access for movies and shows with simple monthly access through iTolz.",
-    price: "Free",
+    price: 5,
     href: "/streaming/netflix-premium",
     image: "/products/netflix-premium.png",
     imageAlt: "Netflix Premium streaming product preview",
     accent: "bg-red-500",
+    originalPrice: 20.00,
+    tags: ["AI", "Productivity"],
+    about:[]
   },
   {
     title: "Adobe CC Full",
@@ -75,11 +127,14 @@ export const products: Product[] = [
     category: "Design",
     description:
       "Creative apps for photo editing, video, illustration, layout, and professional production work.",
-    price: "Free",
+    price: 10,
     href: "/design/adobe-cc-full",
     image: "/products/adobe-cc-full.png",
     imageAlt: "Adobe CC Full creative suite product preview",
     accent: "bg-rose-500",
+    originalPrice: 20,
+    tags: ["AI", "Productivity"],
+    about:[]
   },
   {
     title: "GitHub Copilot",
@@ -88,11 +143,103 @@ export const products: Product[] = [
     category: "Development",
     description:
       "AI coding assistance for faster development, refactoring, documentation, and daily engineering work.",
-    price: "Free",
+    price: 20,
     href: "/development/github-copilot",
     image: "/products/github-copilot.png",
     imageAlt: "GitHub Copilot AI coding product preview",
     accent: "bg-violet-500",
+    originalPrice: 20,
+    tags: ["AI", "Productivity"],
+    about:[]
+  }
+  ]
+  },
+  {
+    title: "Midjourney Pro",
+    slug: "midjourney-pro",
+    type: "ai-tools",
+    category: "AI Tools",
+    description:
+      "Generate polished concepts, visuals, and campaign-ready creative assets with premium image tools.",
+    price: 1,
+    href: "/ai-tools/midjourney-pro",
+    image: "/products/midjourney-pro.png",
+    imageAlt: "Midjourney Pro image generation product preview",
+    accent: "bg-zinc-600",
+    originalPrice: 20.00,
+    tags: ["AI", "Productivity"],
+    about:[
+      `ChatGPT Plus gives you access to OpenAI's premium AI experience,helping you write content, generate code, summarize documents,brainstorm ideas, analyze files, and complete everyday work faster.`
+      ,`Purchasing through iTolz
+          provides a more affordable way to enjoy premium tools while keeping
+          access simple and convenient. Whether you're a student, freelancer,
+          creator, or business owner, ChatGPT Plus can improve productivity
+          across many daily tasks.`
+    ]
+  },
+  {
+    title: "Canva Pro",
+    slug: "canva-pro",
+    type: "design",
+    category: "Design",
+    description:
+      "Use premium templates, brand kits, magic tools, background removal, and flexible export options.",
+    price: 3,
+    href: "/design/canva-pro",
+    image: "/products/canva-pro.png",
+    imageAlt: "Canva Pro design product preview",
+    accent: "bg-cyan-500",
+    originalPrice: 20.00,
+    tags: ["AI", "Productivity"],
+    about:[]
+  },
+  {
+    title: "Netflix Premium",
+    slug: "netflix-premium",
+    type: "streaming",
+    category: "Streaming",
+    description:
+      "Premium entertainment access for movies and shows with simple monthly access through iTolz.",
+    price: 5,
+    href: "/streaming/netflix-premium",
+    image: "/products/netflix-premium.png",
+    imageAlt: "Netflix Premium streaming product preview",
+    accent: "bg-red-500",
+    originalPrice: 20.00,
+    tags: ["AI", "Productivity"],
+    about:[]
+  },
+  {
+    title: "Adobe CC Full",
+    slug: "adobe-cc-full",
+    type: "design",
+    category: "Design",
+    description:
+      "Creative apps for photo editing, video, illustration, layout, and professional production work.",
+    price: 10,
+    href: "/design/adobe-cc-full",
+    image: "/products/adobe-cc-full.png",
+    imageAlt: "Adobe CC Full creative suite product preview",
+    accent: "bg-rose-500",
+    originalPrice: 20,
+    tags: ["AI", "Productivity"],
+    about:[]
+  },
+  {
+    title: "GitHub Copilot",
+    slug: "github-copilot",
+    type: "development",
+    category: "Development",
+    description:
+      "AI coding assistance for faster development, refactoring, documentation, and daily engineering work.",
+    price: 20,
+    href: "/development/github-copilot",
+    image: "/products/github-copilot.png",
+    imageAlt: "GitHub Copilot AI coding product preview",
+    accent: "bg-violet-500",
+    originalPrice: 20,
+    tags: ["AI", "Productivity"],
+    about:[]
   },
 ];
 
@@ -102,8 +249,8 @@ export const productCategories = [
 ];
 
 
-export function getProduct(type: string, slug: string) {
-  return products.find((product) => product.type === type && product.slug === slug);
+export function getProduct(name: string) {
+  return products.find((product) => product.slug ==name);
 }
 
 export function formatSegment(value: string) {

@@ -10,6 +10,7 @@ import { CardContent } from "@/components/ui/card";
 import { productCategories, products } from "@/utils/products";
 import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
+import CustomButton from "./button";
 
 const sortOptions = ["Featured", "Lowest price", "Highest savings"];
 
@@ -53,8 +54,8 @@ export default function ProductBrowser() {
   const hasFilters = category !== "All" || query.length > 0;
 
   return (
-    <CardContent className="space-y-6 p-4 md:p-6">
-      <div className="flex flex-col gap-4 ">
+    <CardContent className="space-y-4 md:space-y-6 p-4 md:p-6">
+      <div className="flex flex-col md:gap-6 gap-4">
         <div className="grid gap-3 lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="flex flex-wrap gap-2">
             {productCategories.map((item) => (
@@ -131,9 +132,9 @@ export default function ProductBrowser() {
                          {tool.isFree && (
                           <Badge variant={"outline"}>In Free</Badge>
                       )}
-                        <div className="rounded-full border border-primary/20 bg-primary/10 px-2 py-1 text-[0.68rem] font-semibold uppercase text-primary">
+                      <Badge  className="border border-primary/20 bg-primary/10 text-primary">
                         {tool.category}
-                      </div>
+                      </Badge>
                       </div>
                     </div>
 
@@ -144,12 +145,16 @@ export default function ProductBrowser() {
 
                     <div className="mt-5 flex items-center justify-between gap-3 border-t pt-4">
                     <div>
-                      <div className="text-xl font-bold text-primary">{tool.price}<span className="text-sm font-medium ml-1">/mo</span></div>
+                      <div className="text-xl font-bold text-primary">${tool.price}<span className="text-sm font-medium ml-1">/mo</span></div>
                     </div>
-                      <div className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition group-hover:opacity-90">
-                        {tool.isFree ? "View" : "Subscribe"}
-                        <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
-                      </div>
+                      <CustomButton
+                            size="md"
+                            fullWidth={false}
+                            rightIcon={<ArrowRight className="size-4" />} 
+                            className="cursor-pointer"
+                        >
+                            View Details
+                        </CustomButton>
                     </div>
                   </Link>
                 </StaggerItem>

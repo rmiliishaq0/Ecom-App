@@ -124,7 +124,7 @@ export default function SimplePricing() {
             >
               <Card
                 className={cn(
-                  'bg-background relative h-full w-full  text-left transition-all duration-300 hover:shadow-lg',
+                  'bg-background relative h-full w-full  text-left transition-all duration-300 hover:shadow-lg border shadow-sm ring-1 ring-foreground/5',
                   plan.popular
                     ? 'shadow-md ring-2 ring-primary/50 dark:shadow-primary/10'
                     : 'hover:border-primary/30',
@@ -232,10 +232,14 @@ export default function SimplePricing() {
                   ))}
                 </CardContent>
                 <CardFooter>
-                  <CustomButton isActive={!!plan?.popular}>
-                    {plan.cta}
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </CustomButton>
+                  <CustomButton
+                  variant={!!plan?.popular ? "primary":"outline"}
+                        fullWidth
+                        size="lg"
+                        rightIcon={<ArrowRight className="size-4" />}
+                    >
+                        {plan.cta}
+                    </CustomButton>
 
                 </CardFooter>
 

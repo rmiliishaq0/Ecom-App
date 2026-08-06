@@ -4,6 +4,12 @@ import type { Plan } from "./types";
 import { FaXTwitter } from "react-icons/fa6";
 import { FaFacebook ,FaInstagram,FaTiktok } from "react-icons/fa";
 
+import {
+  BadgeDollarSign,
+  RefreshCcw,
+  Headphones,
+} from "lucide-react";
+
 export const features = [
   {
     title: "Instant Access",
@@ -157,3 +163,27 @@ export const socialIcons = [
         { href: "/#pricing", label: "Pricing" },
         { href: "/#faq", label: "FAQ" },
     ];
+
+
+    export const productFeatures = [
+  {
+    title: "Instant Access",
+    description: "Access your purchase within minutes.",
+    icon: Zap,
+  },
+  {
+    title: "Best Value",
+    description: "Premium tools at significantly lower prices.",
+    icon: BadgeDollarSign,
+  },
+  {
+    title: "Access Warranty",
+    description: "Replacement provided if your access stops working.",
+    icon: RefreshCcw,
+  },
+  {
+    title: "Fast Support",
+    description: "Our team is ready to help when you need assistance.",
+    icon: Headphones,
+  },
+];

@@ -6,7 +6,7 @@ export default function Feature({Icon, title, description}:{
     description:string
 }){
     return(
-        <Card className="bg-background ">
+        <Card className="bg-background border shadow-sm ring-1 ring-foreground/5">
             <CardHeader>
                 <Icon className="text-primary mb-2"/>
                 <CardTitle>{title}</CardTitle>
