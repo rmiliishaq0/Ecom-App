@@ -15,7 +15,7 @@ import { Separator } from "@/components/ui/separator";
 import CustomButton from "@/components/button";
 import { productFeatures } from "@/utils/constants";
 
-export default function ProductSideBar({product}:{product:Product}){
+export default function ProductSideBar({product,isPack}:{product:Product,isPack:boolean}){
     return(
          <Card className="rounded-3xl border shadow-sm overflow-hidden  bg-background ring-1 ring-foreground/5 ">
           <CardContent className="md:p-6 p-4">
@@ -85,13 +85,17 @@ export default function ProductSideBar({product}:{product:Product}){
                   </div>
                 <StaggerItem>
                   <div className="flex flex-col gap-4">
-                    {product.isFree ? (
+                    {isPack ? 
+                        <CustomButton fullWidth variant="primary" size="lg" className="cursor-pointer" >
+                           Get This Pack                 
+                        </CustomButton>
+                    : (product.isFree ? (
                       <>
                         <CustomButton fullWidth variant="primary" size="lg" className="cursor-pointer">
                             Use for Free
                         </CustomButton>
                         <CustomButton fullWidth variant="outline" size="lg" className="cursor-pointer">
-                           Unlock All Features                  
+                          Unlock All Features                  
                         </CustomButton>
                       </>
                     ): 
@@ -101,7 +105,8 @@ export default function ProductSideBar({product}:{product:Product}){
                       </CustomButton>
                     </>
                       // if user have it "Open Tool" need to implement
-                    }
+                    
+                    )}
                   </div>
                 </StaggerItem>
             </div>

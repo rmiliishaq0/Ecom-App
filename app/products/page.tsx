@@ -12,7 +12,7 @@ import {
 
 export default function Products() {
   return (
-    <main className="flex flex-col gap-4 py-4 md:gap-6 md:py-6 lg:gap-8">
+    <main className="flex flex-col gap-4 py-6 md:gap-6 md:py-8 lg:gap-8">
       <Stagger>
         <Card className="overflow-hidden">
           <CardHeader className="pt-4 text-center md:pt-6">

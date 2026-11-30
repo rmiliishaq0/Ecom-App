@@ -20,10 +20,14 @@ export function RelatedProduct({ product }: { product: Product }) {
     return (
         <Card className="rounded-3xl border bg-background shadow-sm ring-1 ring-foreground/5 md:flex-1 mt-4 md:mt-6 ">
           <CardHeader className="px-6 md:px-8 pt-4 md:pt-6 flex justify-between items-center flex-wrap">
-                    <CardTitle className="md:text-2xl font-semibold text-xl">Related Products</CardTitle>
-                    <Button variant={"link"} >
+                    <StaggerItem>
+                      <CardTitle className="md:text-2xl font-semibold text-xl">Related Products</CardTitle>
+                    </StaggerItem>
+                    <StaggerItem>
+                      <Button variant={"link"} >
                         <Link className="flex items-center gap-1" href={"/products"}>View all <ChevronRight/></Link>
                     </Button>
+                    </StaggerItem>
                 </CardHeader>
                 <CardContent className="px-6 md:px-8 flex justify-center items-center">
                     <Carousel

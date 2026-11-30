@@ -69,7 +69,7 @@ export default async function ProductDetail({ params }: ProductPageProps) {
                       <ProductHero product={product}/>
                       <ProductAbout product={product} />
                     </div>
-                    <ProductSideBar product={product}/>
+                    <ProductSideBar isPack={false} product={product}/>
                 </div>
                 <RelatedProduct product={product}/>
             </CardContent> 

@@ -1,4 +1,5 @@
 export type Product = {
+  id:string,
   title: string;
   slug: string;
   type: string;
@@ -19,6 +20,7 @@ export type Product = {
 
 export const products: Product[] = [
   {
+    id:"1",
     title: "ChatGPT Plus",
     slug: "chatgpt-plus",
     type: "ai-tools",
@@ -42,6 +44,7 @@ export const products: Product[] = [
           across many daily tasks.`
     ],
     relatedProduct:[{
+          id:"2",
        title: "ChatGPT Plus",
     slug: "chatgpt-plus",
     type: "ai-tools",
@@ -66,6 +69,7 @@ export const products: Product[] = [
     ],
     },
     {
+          id:"3",
     title: "Midjourney Pro",
     slug: "midjourney-pro",
     type: "ai-tools",
@@ -89,7 +93,8 @@ export const products: Product[] = [
     ]
   },
   {
-    title: "Canva Pro",
+          id:"4",
+  title: "Canva Pro",
     slug: "canva-pro",
     type: "design",
     category: "Design",
@@ -105,6 +110,7 @@ export const products: Product[] = [
     about:[]
   },
   {
+        id:"5",
     title: "Netflix Premium",
     slug: "netflix-premium",
     type: "streaming",
@@ -121,6 +127,7 @@ export const products: Product[] = [
     about:[]
   },
   {
+        id:"6",
     title: "Adobe CC Full",
     slug: "adobe-cc-full",
     type: "design",
@@ -137,6 +144,8 @@ export const products: Product[] = [
     about:[]
   },
   {
+
+        id:"7",
     title: "GitHub Copilot",
     slug: "github-copilot",
     type: "development",
@@ -155,6 +164,7 @@ export const products: Product[] = [
   ]
   },
   {
+        id:"8",
     title: "Midjourney Pro",
     slug: "midjourney-pro",
     type: "ai-tools",
@@ -178,6 +188,7 @@ export const products: Product[] = [
     ]
   },
   {
+        id:"9",
     title: "Canva Pro",
     slug: "canva-pro",
     type: "design",
@@ -194,6 +205,7 @@ export const products: Product[] = [
     about:[]
   },
   {
+        id:"10",
     title: "Netflix Premium",
     slug: "netflix-premium",
     type: "streaming",
@@ -210,6 +222,7 @@ export const products: Product[] = [
     about:[]
   },
   {
+        id:"11",
     title: "Adobe CC Full",
     slug: "adobe-cc-full",
     type: "design",
@@ -226,6 +239,7 @@ export const products: Product[] = [
     about:[]
   },
   {
+        id:"12",
     title: "GitHub Copilot",
     slug: "github-copilot",
     type: "development",
@@ -244,7 +258,6 @@ export const products: Product[] = [
 ];
 
 export const productCategories = [
-  "All",
   ...Array.from(new Set(products.map((product) => product.category))),
 ];
 
